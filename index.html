@@ -3027,6 +3027,7 @@
       const dashLip = new THREE.Mesh(new THREE.BoxGeometry(7.4, 0.12, 0.45), darkSteel);
       dashLip.position.set(0, 1.06, -7.42);
       worldGroup.add(windshieldGlass, dashLip);
+      colliders.push({ minX: -4.4, maxX: 4.4, minZ: -7.8, maxZ: -7.4, minY: 0, maxY: 3.4 });
 
       // Map-specific scenery visible outside the big front windshield
       rebuildShipWindshieldBackdrop(canExitToOutdoor);
@@ -3197,18 +3198,104 @@
         });
       }
 
-      // 5. High-detail Tactical Monitor (Lv.3: 戦術モニター - low center console below windshield)
+      // 5. High-detail Tactical Monitor (Lv.3: 戦術モニター - ergonomic radar console below windshield)
       if ((state.shipLevel || 1) >= 3) {
-        addWall(0, 0.55, -6.75, 2.15, 1.1, 0.55, darkSteel);
-        const monDesk = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.1, 0.62), ribMat);
-        monDesk.position.set(0, 1.1, -6.72);
+        const tacGrp = new THREE.Group();
+        tacGrp.position.set(0, 0, -6.68);
+        const tacFrameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.82, roughness: 0.36 });
+        const tacTrimMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.72, roughness: 0.42 });
+        const tacKeyMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.65 });
+
+        // Pedestal cabinet + hazard kickplate
+        const ped = new THREE.Mesh(new THREE.BoxGeometry(1.96, 0.80, 0.68), darkSteel);
+        ped.position.set(0, 0.40, 0);
+        const kick = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.12, 0.70), hazMat);
+        kick.position.set(0, 0.06, 0.01);
+        const vent = new THREE.Mesh(new THREE.BoxGeometry(1.50, 0.38, 0.04), tacKeyMat);
+        vent.position.set(0, 0.44, 0.34);
+
+        // Main console deck
+        const deck = new THREE.Mesh(new THREE.BoxGeometry(2.12, 0.09, 0.78), ribMat);
+        deck.position.set(0, 0.845, 0.04);
+
+        // Sloped front control panel (keyboard, rotary dials, radar slider, status LEDs)
+        const ctrlSlope = new THREE.Group();
+        ctrlSlope.position.set(0, 0.90, 0.24);
+        ctrlSlope.rotation.x = 0.24;
+        const ctrlBase = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.05, 0.32), tacFrameMat);
+        const keyPad = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.03, 0.20), tacKeyMat);
+        keyPad.position.set(-0.22, 0.03, 0.01);
+        const dialMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.88, roughness: 0.25 });
+        const dial1 = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.046, 0.04, 10), dialMat);
+        dial1.position.set(0.42, 0.038, -0.02);
+        const dial2 = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.040, 0.04, 10), dialMat);
+        dial2.position.set(0.56, 0.038, -0.02);
+        const trackSlot = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.02, 0.04), tacKeyMat);
+        trackSlot.position.set(0.49, 0.03, 0.08);
+        const trackKnob = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.045, 0.055), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.5 }));
+        trackKnob.position.set(0.46, 0.04, 0.08);
+        [[-0.80, 0x22c55e], [-0.73, 0x38bdf8], [-0.66, 0xf59e0b]].forEach(([lx, lc]) => {
+          const led = new THREE.Mesh(new THREE.SphereGeometry(0.018, 6, 6), new THREE.MeshBasicMaterial({ color: lc }));
+          led.position.set(lx, 0.035, -0.08);
+          ctrlSlope.add(led);
+        });
+        ctrlSlope.add(ctrlBase, keyPad, dial1, dial2, trackSlot, trackKnob);
+
+        // Twin rear support arms
+        [-0.44, 0.44].forEach(ax => {
+          const arm = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.44, 0.14), tacTrimMat);
+          arm.position.set(ax, 1.08, -0.14);
+          arm.rotation.x = 0.22;
+          tacGrp.add(arm);
+        });
+
+        // Bezeled tactical monitor housing (cleanly above deck, zero clipping)
+        const screenTilt = new THREE.Group();
+        screenTilt.position.set(0, 1.34, -0.06);
+        screenTilt.rotation.x = -0.24;
+        const housing = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.96, 0.20), tacFrameMat);
+        housing.position.set(0, 0, -0.06);
+        const rearPod = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.66, 0.16), tacTrimMat);
+        rearPod.position.set(0, 0, -0.20);
+        // Raised outer bezel frame around screen
+        const bzTop = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.06, 0.06), tacTrimMat);
+        bzTop.position.set(0, 0.45, 0.05);
+        const bzBot = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.07, 0.06), tacTrimMat);
+        bzBot.position.set(0, -0.445, 0.05);
+        const bzL = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.84, 0.06), tacTrimMat);
+        bzL.position.set(-0.805, 0, 0.05);
+        const bzR = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.84, 0.06), tacTrimMat);
+        bzR.position.set(0.805, 0, 0.05);
+
         const monTex = createMonitorScreenTexture();
-        const radarScreen = new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.86, 0.08), new THREE.MeshBasicMaterial({ map: monTex }));
-        radarScreen.position.set(0, 1.18, -6.48);
-        radarScreen.rotation.x = -0.55;
-        worldGroup.add(monDesk, radarScreen);
+        const radarScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 0.82), new THREE.MeshBasicMaterial({ map: monTex }));
+        radarScreen.position.set(0, 0.005, 0.044);
+        screenTilt.add(housing, rearPod, bzTop, bzBot, bzL, bzR, radarScreen);
+
+        // Left mini circular radar scope + right tactical comms antenna
+        const scopeBody = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.16, 12), tacFrameMat);
+        scopeBody.position.set(-0.90, 0.99, -0.02);
+        scopeBody.rotation.x = Math.PI / 2 - 0.35;
+        const scopeFace = new THREE.Mesh(new THREE.CircleGeometry(0.11, 12), new THREE.MeshBasicMaterial({ color: 0x10b981 }));
+        scopeFace.position.set(-0.90, 1.02, 0.065);
+        scopeFace.rotation.x = -0.35;
+
+        const antBase = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.055, 0.08, 8), tacTrimMat);
+        antBase.position.set(0.92, 0.93, -0.22);
+        const antMast = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.018, 0.56, 6), dialMat);
+        antMast.position.set(0.92, 1.24, -0.22);
+        const antTip = new THREE.Mesh(new THREE.SphereGeometry(0.028, 6, 6), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+        antTip.position.set(0.92, 1.53, -0.22);
+
+        const tacLight = new THREE.PointLight(0x38bdf8, 0.75, 4.0);
+        tacLight.position.set(0, 1.45, 0.32);
+
+        tacGrp.add(ped, kick, vent, deck, ctrlSlope, screenTilt, scopeBody, scopeFace, antBase, antMast, antTip, tacLight);
+        tacGrp.userData._noMerge = true;
+        worldGroup.add(tacGrp);
+        colliders.push({ minX: -1.08, maxX: 1.08, minZ: -7.08, maxZ: -6.22, minY: 0, maxY: 1.25 });
         interactables.push({
-          pos: new THREE.Vector3(0, 1.1, -6.1),
+          pos: new THREE.Vector3(0, 1.1, -6.05),
           radius: 2.5,
           label: '[使用] 戦術モニターで建物マップ・スクラップ位置を見る',
           onInteract: () => openTacticalMonitor()
@@ -12361,6 +12448,10 @@
         const groundY = getGroundHeightFn(playerRig.position.x, playerRig.position.z, playerRig.position.y);
         const holdingAntigrav = hasAntigravDevice();
         const inShipPhase = (state.phase === 'ship_orbit' || state.phase === 'ship_landed');
+        if (inShipPhase) {
+          playerRig.position.x = Math.max(-4.0, Math.min(4.0, playerRig.position.x));
+          playerRig.position.z = Math.max(-7.15, Math.min(4.65, playerRig.position.z));
+        }
         if (holdingAntigrav) {
           state.velY *= Math.exp(-0.04 * dt);
           playerRig.position.y += state.velY * dt;
