@@ -845,40 +845,22 @@
             ※ 宇宙空間にいる時のみ目的地を変更できます。選択後、船内の「発進スイッチ」で着陸します。
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div id="map-card-moon" class="p-3.5 rounded-lg border-2 border-emerald-400 bg-emerald-950/40 cursor-pointer transition">
+            <div id="map-offer-0" class="p-3.5 rounded-lg border-2 border-emerald-400 bg-emerald-950/40 cursor-pointer transition">
               <div class="flex justify-between items-center mb-1">
-                <span class="font-bold text-sm sm:text-base crt-text">🌑 月面基地</span>
-                <span id="badge-moon" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500 text-black font-bold">選択中</span>
+                <span id="offer-title-0" class="font-bold text-sm sm:text-base crt-text">🌑 月面基地</span>
+                <span id="offer-badge-0" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500 text-black font-bold">選択中</span>
               </div>
-              <p class="text-xs text-emerald-200/75 leading-relaxed mb-1.5">緩やかな丘が広がる荒涼とした月面。岩山を迂回して研究基地へ。</p>
-              <div class="mono text-[11px] text-amber-300">危険度: ★★☆</div>
+              <p id="offer-desc-0" class="text-xs text-emerald-200/75 leading-relaxed mb-1.5">緩やかな丘が広がる荒涼とした月面。岩山を迂回して研究基地へ。</p>
+              <div id="offer-meta-0" class="mono text-[11px] text-amber-300 space-y-0.5"></div>
             </div>
 
-            <div id="map-card-subway" class="p-3.5 rounded-lg border border-emerald-700/60 bg-black/40 cursor-pointer transition">
+            <div id="map-offer-1" class="p-3.5 rounded-lg border border-emerald-700/60 bg-black/40 cursor-pointer transition">
               <div class="flex justify-between items-center mb-1">
-                <span class="font-bold text-sm sm:text-base crt-text">🚇 地下鉄駅</span>
-                <span id="badge-subway" class="hidden text-[10px] px-2 py-0.5 rounded bg-emerald-500 text-black font-bold">選択中</span>
+                <span id="offer-title-1" class="font-bold text-sm sm:text-base crt-text">🚇 地下鉄駅</span>
+                <span id="offer-badge-1" class="hidden text-[10px] px-2 py-0.5 rounded bg-emerald-500 text-black font-bold">選択中</span>
               </div>
-              <p class="text-xs text-emerald-200/75 leading-relaxed mb-1.5">ビル群と交差点・曲がり道が続く廃都市の街並みから地下駅へ。</p>
-              <div class="mono text-[11px] text-amber-300">危険度: ★★★</div>
-            </div>
-
-            <div id="map-card-factory" class="p-3.5 rounded-lg border border-emerald-700/60 bg-black/40 cursor-pointer transition">
-              <div class="flex justify-between items-center mb-1">
-                <span class="font-bold text-sm sm:text-base crt-text">🏭 廃工場</span>
-                <span id="badge-factory" class="hidden text-[10px] px-2 py-0.5 rounded bg-emerald-500 text-black font-bold">選択中</span>
-              </div>
-              <p class="text-xs text-emerald-200/75 leading-relaxed mb-1.5">貯蔵タンクの間を縫うように曲がる工場道路が続く重工業跡地。</p>
-              <div class="mono text-[11px] text-amber-300">危険度: ★★★</div>
-            </div>
-
-            <div id="map-card-cryo" class="p-3.5 rounded-lg border border-emerald-700/60 bg-black/40 cursor-pointer transition">
-              <div class="flex justify-between items-center mb-1">
-                <span class="font-bold text-sm sm:text-base crt-text">❄️ 氷結研究所</span>
-                <span id="badge-cryo" class="hidden text-[10px] px-2 py-0.5 rounded bg-emerald-500 text-black font-bold">選択中</span>
-              </div>
-              <p class="text-xs text-emerald-200/75 leading-relaxed mb-1.5">氷山と極寒の海に架かるジグザグの海上桟橋を渡りラボへ。</p>
-              <div class="mono text-[11px] text-amber-300">危険度: ★★★★</div>
+              <p id="offer-desc-1" class="text-xs text-emerald-200/75 leading-relaxed mb-1.5">ビル群と交差点・曲がり道が続く廃都市の街並みから地下駅へ。</p>
+              <div id="offer-meta-1" class="mono text-[11px] text-amber-300 space-y-0.5"></div>
             </div>
 
             <div id="map-card-home" class="sm:col-span-2 p-3.5 rounded-lg border border-emerald-700/60 bg-black/40 cursor-pointer transition">
@@ -1100,7 +1082,7 @@
         COMPANY QUOTA CLEARED
       </div>
       <h2 id="quota-cleared-title" class="text-3xl sm:text-4xl font-black text-amber-300 mb-2 tracking-tight">ノルマ達成！</h2>
-      <p id="quota-cleared-sub" class="text-sm text-emerald-200 font-bold">目標金額を達成しました！余剰分は所持金に加算されます</p>
+      <p id="quota-cleared-sub" class="text-sm text-emerald-200 font-bold">目標金額を達成しました！提出した金額がそのまま収入になります</p>
     </div>
   </div>
 
@@ -1652,12 +1634,58 @@
     }
 
     const MAPS = {
-      moon: { id: 'moon', name: '月面基地', outdoorDesc: '月面基地・丘陵地帯', indoorDesc: '月面基地・施設内' },
-      subway: { id: 'subway', name: '地下鉄駅', outdoorDesc: '地下鉄駅・廃都市の街並み', indoorDesc: '地下鉄駅・構内' },
-      factory: { id: 'factory', name: '廃工場', outdoorDesc: '廃工場・タンクと工場道路', indoorDesc: '廃工場・溶鉱炉区画' },
-      cryo: { id: 'cryo', name: '氷結研究所', outdoorDesc: '氷結研究所・氷山と海', indoorDesc: '氷結研究所・ラボ内' },
-      home: { id: 'home', name: 'マイホーム', outdoorDesc: 'マイホーム・自宅と大型倉庫', indoorDesc: 'マイホーム', outdoorOnly: true }
+      moon: { id: 'moon', icon: '🌑', name: '月面基地', desc: '緩やかな丘が広がる荒涼とした月面。岩山を迂回して研究基地へ。', outdoorDesc: '月面基地・丘陵地帯', indoorDesc: '月面基地・施設内' },
+      subway: { id: 'subway', icon: '🚇', name: '地下鉄駅', desc: 'ビル群と交差点・曲がり道が続く廃都市の街並みから地下駅へ。', outdoorDesc: '地下鉄駅・廃都市の街並み', indoorDesc: '地下鉄駅・構内' },
+      factory: { id: 'factory', icon: '🏭', name: '廃工場', desc: '貯蔵タンクの間を縫うように曲がる工場道路が続く重工業跡地。', outdoorDesc: '廃工場・タンクと工場道路', indoorDesc: '廃工場・溶鉱炉区画' },
+      cryo: { id: 'cryo', icon: '❄️', name: '氷結研究所', desc: '氷山と極寒の海に架かるジグザグの海上桟橋を渡りラボへ。', outdoorDesc: '氷結研究所・氷山と海', indoorDesc: '氷結研究所・ラボ内' },
+      home: { id: 'home', icon: '🏠', name: 'マイホーム', desc: '大きな倉庫と自宅、掃除機型の提出箱がある屋外専用エリア。', outdoorDesc: 'マイホーム・自宅と大型倉庫', indoorDesc: 'マイホーム', outdoorOnly: true }
     };
+    const EXPLORE_MAP_IDS = ['moon', 'subway', 'factory', 'cryo'];
+    function rollDailyMapOffers(cycle = 1) {
+      const c = Math.max(0, (cycle || 1) - 1);
+      // Higher cycle shifts probability toward higher dangerLevel and higher scrapLevel (still scrapLevel <= dangerLevel)
+      const w1 = Math.max(0.08, 0.50 - c * 0.10);
+      const w2 = Math.max(0.22, 0.35 - c * 0.02);
+      const w3 = 0.15 + c * 0.12;
+      const totalW = w1 + w2 + w3;
+      const pickDanger = () => {
+        const r = Math.random() * totalW;
+        if (r < w1) return 1;
+        if (r < w1 + w2) return 2;
+        return 3;
+      };
+      const pickScrap = (dangerLv) => {
+        if (dangerLv <= 1) return 1;
+        // Weight toward higher scrapLevel within [1..dangerLv] as cycle increases
+        const highBias = Math.min(0.85, 0.32 + c * 0.13);
+        if (dangerLv === 2) return Math.random() < highBias ? 2 : 1;
+        const r = Math.random();
+        if (r < highBias * 0.72) return 3;
+        if (r < highBias * 0.72 + 0.34) return 2;
+        return 1;
+      };
+      return [0, 1].map(() => {
+        const dangerLevel = pickDanger();
+        const scrapLevel = pickScrap(dangerLevel);
+        return {
+          mapId: EXPLORE_MAP_IDS[Math.floor(Math.random() * EXPLORE_MAP_IDS.length)],
+          dangerLevel,
+          scrapLevel
+        };
+      });
+    }
+    function getActiveDangerLevel() {
+      if (state.selectedMap === 'home') return 1;
+      const off = state.mapOffers && state.mapOffers[state.selectedOfferIdx || 0];
+      return off ? (off.dangerLevel || 2) : (state.selectedDangerLevel || 2);
+    }
+    function getActiveScrapLevel() {
+      if (state.selectedMap === 'home') return 1;
+      const off = state.mapOffers && state.mapOffers[state.selectedOfferIdx || 0];
+      const dLv = getActiveDangerLevel();
+      const sLv = off ? (off.scrapLevel || dLv) : (state.selectedScrapLevel || dLv);
+      return Math.max(1, Math.min(dLv, sLv));
+    }
 
     const SCRAP_TYPES = [
       { name: '錆びた歯車', price: 12, color: 0xb45309, shape: 'gear', twoHanded: false },
@@ -1686,7 +1714,7 @@
       { name: '大型エンジンブロック', price: 42, color: 0x64748b, shape: 'heavy_engine', twoHanded: true },
       { name: '大型金庫', price: 55, color: 0xfacc15, shape: 'heavy_safe', twoHanded: true },
       { name: '大型ジェネレーター', price: 47, color: 0x0f766e, shape: 'heavy_generator', twoHanded: true },
-      { name: '大型反応炉コア', price: 62, color: 0x9333ea, shape: 'heavy_reactor', twoHanded: true },
+      { name: '大型反応炉コア', price: 52, color: 0x9333ea, shape: 'heavy_reactor', twoHanded: true },
       { name: '大型GPU', price: 80, color: 0x10b981, shape: 'heavy_gpu', twoHanded: true, hangarOnly: true },
       { name: 'エキゾチック物質', price: 95, color: 0xa855f7, shape: 'exotic_matter', twoHanded: false, hangarOnly: true }
     ];
@@ -1699,6 +1727,11 @@
       quota: 0,
       quotaTarget: 120,
       selectedMap: 'home',
+      mapOffers: rollDailyMapOffers(),
+      selectedOfferIdx: 0,
+      selectedDangerLevel: 2,
+      selectedScrapLevel: 2,
+      rerollUsedToday: false,
       dailyWeather: rollDailyWeather(),
       phase: 'ship_orbit',
       dayTimeMinutes: 8 * 60,
@@ -3446,6 +3479,8 @@
     }
 
     let shipWindshieldBgGroup = null, shipLaunchInteractable = null;
+    let rerollLeverPivot = null, rerollLeverLed = null, rerollLeverInteractable = null;
+    let rerollLeverAnim = 0, wormholeWarpAnim = 0, wormholeWarpGroup = null;
     function mergeStaticWorldMeshes(root) {
       if (!root || !root.children || root.children.length === 0) return;
       const buckets = new Map();
@@ -3566,6 +3601,8 @@
       vacuumMonitorCanvas = null; vacuumMonitorCtx = null; vacuumMonitorTex = null;
       vacuumLeverArm = null; vacuumLeverKnob = null;
       shipWindshieldBgGroup = null; shipLaunchInteractable = null;
+      rerollLeverPivot = null; rerollLeverLed = null; rerollLeverInteractable = null;
+      wormholeWarpGroup = null; wormholeWarpAnim = 0; rerollLeverAnim = 0;
       dustParticles = null;
       getGroundHeightFn = () => 0;
     }
@@ -4158,6 +4195,40 @@
         onInteract: () => openPC()
       });
 
+      // 1.5 Map Reroll Lever (Lv.2: マップ再抽選レバー on left-front bulkhead)
+      if ((state.shipLevel || 1) >= 2) {
+        addWall(-3.62, 0.55, -3.5, 0.72, 1.1, 0.78, darkSteel);
+        const rrBase = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.10, 0.82), hazMat);
+        rrBase.position.set(-3.62, 0.05, -3.5);
+        const rrBox = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.34, 0.42), ribMat);
+        rrBox.position.set(-3.55, 1.24, -3.5);
+        const rrArmPivot = new THREE.Group();
+        rrArmPivot.position.set(-3.42, 1.28, -3.5);
+        rrArmPivot.rotation.z = state.rerollUsedToday ? -0.78 : 0.18;
+        const rrArm = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.46, 8), pipeMat);
+        rrArm.position.set(0.14, 0.18, 0);
+        rrArm.rotation.z = -0.52;
+        const rrKnob = new THREE.Mesh(new THREE.SphereGeometry(0.078, 8, 8), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.75 }));
+        rrKnob.position.set(0.26, 0.36, 0);
+        rrArmPivot.add(rrArm, rrKnob);
+        const rrReady = !isHomeSettlementDay() && !state.rerollUsedToday;
+        const rrLed = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, 0.24), new THREE.MeshBasicMaterial({ color: rrReady ? 0x22d3ee : 0x475569 }));
+        rrLed.position.set(-3.36, 1.24, -3.5);
+        worldGroup.add(rrBase, rrBox, rrArmPivot, rrLed);
+        const rrGlow = new THREE.PointLight(0x22d3ee, rrReady ? 0.8 : 0.15, 3.2);
+        rrGlow.position.set(-3.1, 1.45, -3.5);
+        worldGroup.add(rrGlow);
+        rerollLeverPivot = rrArmPivot;
+        rerollLeverLed = rrLed;
+        rerollLeverInteractable = {
+          pos: new THREE.Vector3(-3.15, 1.15, -3.5),
+          radius: 2.1,
+          label: state.rerollUsedToday ? '[E] マップ再抽選レバー（本日使用済み）' : '[E] マップ再抽選レバーを引く（1日1回）',
+          onInteract: () => pullMapRerollLever()
+        };
+        interactables.push(rerollLeverInteractable);
+      }
+
       // 2. High-detail Flight / Launch Switch Pedestal (cockpit right)
       addWall(2.5, 0.52, -5.6, 0.95, 1.04, 0.85, ribMat);
       const swBase = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.12, 0.92), hazMat);
@@ -4206,8 +4277,8 @@
       updateShipMonitorDisplays();
       updateVitalsUI();
 
-      // 4. High-detail MedPod (Lv.2: 医療ポッド)
-      if ((state.shipLevel || 1) >= 2) {
+      // 4. High-detail MedPod (Lv.3: 医療ポッド)
+      if ((state.shipLevel || 1) >= 3) {
         addWall(-3.1, 1.1, 1.0, 1.15, 2.2, 1.25, darkSteel);
         const podBase = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.62, 0.28, 8), ribMat);
         podBase.position.set(-2.95, 0.14, 1.0);
@@ -4231,8 +4302,8 @@
         });
       }
 
-      // 5. High-detail Tactical Monitor (Lv.3: 戦術モニター - ergonomic radar console below windshield)
-      if ((state.shipLevel || 1) >= 3) {
+      // 5. High-detail Tactical Monitor (Lv.4: 戦術モニター - ergonomic radar console below windshield)
+      if ((state.shipLevel || 1) >= 4) {
         const tacGrp = new THREE.Group();
         tacGrp.position.set(0, 0, -6.68);
         const tacFrameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.82, roughness: 0.36 });
@@ -4335,8 +4406,8 @@
         });
       }
 
-      // 5.5 Teleporter (Lv.4: テレポーター - left-rear corner)
-      if ((state.shipLevel || 1) >= 4) {
+      // 5.5 Teleporter (Lv.5: テレポーター - left-rear corner)
+      if ((state.shipLevel || 1) >= 5) {
         addWall(-3.2, 0.25, 2.85, 1.1, 0.5, 1.1, darkSteel);
         const tpPad = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.62, 0.14, 12), new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x38bdf8, emissiveIntensity: 0.7 }));
         tpPad.position.set(-2.95, 0.54, 2.85);
@@ -4357,8 +4428,8 @@
         });
       }
 
-      // 5.8 Vitals Monitor (Lv.5: バイタルモニター - right-rear corner)
-      if ((state.shipLevel || 1) >= 5) {
+      // 5.8 Vitals Monitor (Lv.6: バイタルモニター - right-rear corner)
+      if ((state.shipLevel || 1) >= 6) {
         addWall(3.15, 0.65, 2.85, 0.9, 1.3, 1.1, darkSteel);
         const vitBezel = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.85, 1.05), ribMat);
         vitBezel.position.set(3.05, 1.72, 2.85);
@@ -4401,6 +4472,7 @@
         label: '[E] 充電ステーションで装備を充電する',
         onInteract: () => useChargingStation()
       });
+
 
       applyLowPolyPass(worldGroup);
       restoreDroppedItemsInPhase(canExitToOutdoor ? 'ship_landed' : 'ship_orbit');
@@ -4451,7 +4523,7 @@
       const hudEl = document.getElementById('vitals-hud');
       const listEl = document.getElementById('vitals-hud-list');
       if (!hudEl || !listEl) return;
-      if ((state.shipLevel || 1) < 5 || !state.vitalsActive || state.isDead) {
+      if ((state.shipLevel || 1) < 6 || !state.vitalsActive || state.isDead) {
         hudEl.classList.add('hidden');
         return;
       }
@@ -4899,15 +4971,13 @@
         return;
       }
       state.vacuumStaged = 0;
-      const prevSurplus = Math.max(0, state.quota - state.quotaTarget);
       state.quota += staged;
-      const nextSurplus = Math.max(0, state.quota - state.quotaTarget);
-      state.money += (nextSurplus - prevSurplus);
+      state.money += staged;
       sfx.playSwitch();
       sfx.playCash();
       updateVacuumMonitor();
       if (mpState.connected) mpSend({ type: 'economy_update', money: state.money, quota: state.quota, quotaTarget: state.quotaTarget, shipLevel: state.shipLevel, vitalsActive: state.vitalsActive });
-      showToast(`💰 ${staged}￥をノルマへ提出しました！（現在: ${state.quota} / ${state.quotaTarget}￥）`, 'border-emerald-400 text-emerald-200');
+      showToast(`💰 ${staged}￥を提出し、+${staged}￥の収入を獲得！（ノルマ: ${state.quota} / ${state.quotaTarget}￥）`, 'border-emerald-400 text-emerald-200');
       saveCurrentSlot(); updateHUD();
     }
 
@@ -5271,8 +5341,24 @@
 
       group.add(hull, spine, nose, canopy, airlockFrame, airlockDoor, ramp, mast, beacon);
 
-      // Lv.2+: Medical Bay Pod & Red Cross Emblem on left dorsal hull
+      // Lv.2+: Map Reroll / Wormhole Nav Pod on right dorsal hull
       if (shipLevel >= 2) {
+        const navGrp = new THREE.Group();
+        const navBase = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.82, 0.55, 10), darkMat);
+        const navCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.42), new THREE.MeshBasicMaterial({ color: 0x22d3ee }));
+        navCore.position.y = 0.65;
+        const navRing = new THREE.Mesh(new THREE.TorusGeometry(0.65, 0.08, 8, 16), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.7 }));
+        navRing.rotation.x = Math.PI / 2;
+        navRing.position.y = 0.65;
+        const navMast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 1.1, 6), pipeMat);
+        navMast.position.set(0.38, 0.75, 0);
+        navGrp.add(navBase, navCore, navRing, navMast);
+        navGrp.position.set(2.25, 4.45, 0.3);
+        group.add(navGrp);
+      }
+
+      // Lv.3+: Medical Bay Pod & Red Cross Emblem on left dorsal hull
+      if (shipLevel >= 3) {
         const medPodGrp = new THREE.Group();
         const medHull = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.82, 2.2, 10), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.35, metalness: 0.25 }));
         medHull.rotation.x = Math.PI / 2;
@@ -5287,8 +5373,8 @@
         group.add(medPodGrp);
       }
 
-      // Lv.3+: Tactical Radar Dish & Sensor Array on forward dorsal spine
-      if (shipLevel >= 3) {
+      // Lv.4+: Tactical Radar Dish & Sensor Array on forward dorsal spine
+      if (shipLevel >= 4) {
         const radarGrp = new THREE.Group();
         const rBase = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.7, 0.55, 8), darkMat);
         const rPost = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 1.15, 8), pipeMat);
@@ -5302,8 +5388,8 @@
         group.add(radarGrp);
       }
 
-      // Lv.4+: Quantum Teleporter Ring & Core on rear dorsal deck
-      if (shipLevel >= 4) {
+      // Lv.5+: Quantum Teleporter Ring & Core on rear dorsal deck
+      if (shipLevel >= 5) {
         const tpGrp = new THREE.Group();
         const tpBase = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.4, 0.32, 12), darkMat);
         const tpRing = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.14, 8, 18), new THREE.MeshStandardMaterial({ color: 0x0ea5e9, metalness: 0.8, roughness: 0.2 }));
@@ -5315,8 +5401,8 @@
         group.add(tpGrp);
       }
 
-      // Lv.5+: Twin Wingtip Booster Fins & Gold/Emerald Vitals Antennae
-      if (shipLevel >= 5) {
+      // Lv.6+: Twin Wingtip Booster Fins & Gold/Emerald Vitals Antennae
+      if (shipLevel >= 6) {
         const wingMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, metalness: 0.65, roughness: 0.32 });
         const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.25 });
         [-5.6, 5.6].forEach(wx => {
@@ -5621,6 +5707,16 @@
         const darkM = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.85, roughness: 0.35 });
         const pipeM = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.82, roughness: 0.32 });
         if (nextTier.level === 2) {
+          const navBase = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.82, 0.55, 10), darkM);
+          const navCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.42), new THREE.MeshBasicMaterial({ color: 0x22d3ee }));
+          navCore.position.y = 0.65;
+          const navRing = new THREE.Mesh(new THREE.TorusGeometry(0.65, 0.08, 8, 16), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.7 }));
+          navRing.rotation.x = Math.PI / 2; navRing.position.y = 0.65;
+          const navMast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 1.1, 6), pipeM);
+          navMast.position.set(0.38, 0.75, 0);
+          modPod.add(navBase, navCore, navRing, navMast);
+          targetModPos.set(2.25, 4.45, 0.3);
+        } else if (nextTier.level === 3) {
           const medHull = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.82, 2.2, 10), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.35, metalness: 0.25 }));
           medHull.rotation.x = Math.PI / 2;
           const medBand = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.55, 10), new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x38bdf8, emissiveIntensity: 0.65 }));
@@ -5629,7 +5725,7 @@
           const cV = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 0.5), new THREE.MeshBasicMaterial({ color: 0xef4444 })); cV.position.y = 0.82;
           modPod.add(medHull, medBand, cH, cV);
           targetModPos.set(-2.3, 4.45, 0.3);
-        } else if (nextTier.level === 3) {
+        } else if (nextTier.level === 4) {
           const rBase = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.7, 0.55, 8), darkM);
           const rPost = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 1.15, 8), pipeM); rPost.position.y = 0.75;
           const rDish = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 0.25, 0.42, 12), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.7, roughness: 0.3 }));
@@ -5637,7 +5733,7 @@
           const rGlow = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), new THREE.MeshBasicMaterial({ color: 0x22c55e })); rGlow.position.set(0, 1.52, 0.35);
           modPod.add(rBase, rPost, rDish, rGlow);
           targetModPos.set(0, 5.05, 1.9);
-        } else if (nextTier.level === 4) {
+        } else if (nextTier.level === 5) {
           const tpBase = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.4, 0.32, 12), darkM);
           const tpRing = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.14, 8, 18), new THREE.MeshStandardMaterial({ color: 0x0ea5e9, metalness: 0.8, roughness: 0.2 }));
           tpRing.position.y = 1.15;
@@ -7579,7 +7675,7 @@
       };
     }
 
-    function generateDungeonData(mapId, seed = Math.floor(Math.random() * 0x7fffffff)) {
+    function generateDungeonData(mapId, seed = Math.floor(Math.random() * 0x7fffffff), dangerLevel = getActiveDangerLevel(), scrapLevel = getActiveScrapLevel()) {
       if (MAPS[mapId] && MAPS[mapId].outdoorOnly) {
         return { mapId, seed, rooms: new Map(), scraps: [], enemyConfigs: [], outdoorEnemyConfigs: [], items: [], outdoorOnly: true, emergencyExits: [] };
       }
@@ -8024,7 +8120,19 @@
               : ((mapId === 'factory' && floorPool === f1List && i === 0)
                 ? SCRAP_TYPES.find(s => s.shape === 'toy_robot')
                 : ((mapId === 'cryo' && floorPool === f1List && i === 0) ? SCRAP_TYPES.find(s => s.shape === 'antigrav') : null)));
-          const st = mapBonusTpl || eligibleScraps[Math.floor(rng() * eligibleScraps.length)];
+          const stBase = mapBonusTpl || eligibleScraps[Math.floor(rng() * eligibleScraps.length)];
+          const rollScrapPrice = (tpl) => {
+            if (tpl.hangarOnly || tpl.mapOnly) return tpl.price;
+            if (tpl.twoHanded) {
+              const minP = dangerLevel === 1 ? 40 : (dangerLevel === 3 ? 48 : 44);
+              const maxP = dangerLevel === 1 ? 46 : (dangerLevel === 3 ? 55 : 51);
+              return Math.max(40, Math.min(55, Math.round(minP + rng() * (maxP - minP))));
+            }
+            const minP = dangerLevel === 1 ? 5 : (dangerLevel === 3 ? 25 : 14);
+            const maxP = dangerLevel === 1 ? 30 : (dangerLevel === 3 ? 50 : 42);
+            return Math.max(5, Math.min(50, Math.round(minP + rng() * (maxP - minP))));
+          };
+          const st = { ...stBase, price: rollScrapPrice(stBase) };
           scraps.push({
             id: `scrap_${Date.now()}_${scrapSeq++}`,
             collected: false,
@@ -8037,8 +8145,11 @@
           });
         }
       };
-      spawnScrapsOnFloor(f1List, 5);
-      spawnScrapsOnFloor(f2List, 5);
+      const effScrapLv = Math.max(1, Math.min(dangerLevel, scrapLevel || dangerLevel));
+      const f1ScrapCount = effScrapLv === 1 ? 5 : (effScrapLv === 3 ? 8 : 6);
+      const f2ScrapCount = effScrapLv === 1 ? 5 : (effScrapLv === 3 ? 8 : 7);
+      spawnScrapsOnFloor(f1List, f1ScrapCount);
+      spawnScrapsOnFloor(f2List, f2ScrapCount);
       if (stationOrigin) {
         const sxC = (stationOrigin.rx + 1.5) * CELL;
         const szC = (stationOrigin.rz + 0.5) * CELL;
@@ -8047,14 +8158,19 @@
           { x: sxC - 6.6, z: trackZ + 0.15 },
           { x: sxC + 6.6, z: trackZ + 0.15 },
           { x: sxC + 4.8, z: szC + 4.2 }
-        ];
+        ].slice(0, effScrapLv === 1 ? 1 : (effScrapLv === 3 ? 3 : 2));
         const stPool = SCRAP_TYPES.filter(s => !s.hangarOnly && (!s.mapOnly || s.mapOnly === mapId));
         stationSpots.forEach(sp => {
-          const st = stPool[Math.floor(rng() * stPool.length)];
+          const stBase = stPool[Math.floor(rng() * stPool.length)];
+          const stPrice = (stBase.hangarOnly || stBase.mapOnly)
+            ? stBase.price
+            : (stBase.twoHanded
+              ? Math.max(40, Math.min(55, Math.round((dangerLevel === 1 ? 40 : (dangerLevel === 3 ? 48 : 44)) + rng() * 7)))
+              : Math.max(5, Math.min(50, Math.round((dangerLevel === 1 ? 5 : (dangerLevel === 3 ? 25 : 14)) + rng() * 25))));
           scraps.push({
             id: `scrap_${Date.now()}_${scrapSeq++}`,
             collected: false,
-            data: st,
+            data: { ...stBase, price: stPrice },
             floor: 1,
             y: 0,
             x: sp.x,
@@ -8071,7 +8187,7 @@
       const e2 = far2[0] || far1[1] || e1;
       const e3 = far1[1] || far2[1] || shuffledRooms[1] || e2;
 
-      const baseEnemyCount = totalDay >= 3 ? 3 : 2;
+      const baseEnemyCount = dangerLevel === 1 ? (totalDay >= 4 ? 2 : 1) : (dangerLevel === 3 ? (totalDay >= 3 ? 4 : 3) : (totalDay >= 4 ? 3 : 2));
       const enemyRoster = [
         { type: 'bracken', name: 'ブラッケン', hp: 3, speed: 3.6 },
         { type: 'coilhead', name: 'コイルヘッド', hp: 4, speed: 5.5 },
@@ -8115,7 +8231,7 @@
       }));
 
       return {
-        seed, mapId, CELL, rooms, scraps, enemyConfigs, outdoorEnemyConfigs: [],
+        seed, mapId, dangerLevel, scrapLevel: effScrapLv, CELL, rooms, scraps, enemyConfigs, outdoorEnemyConfigs: [],
         breakerRoomKey: `${breakerRoom.gx},${breakerRoom.gz},${breakerRoom.floor}`,
         gateRoomKey: gateRoom ? `${gateRoom.gx},${gateRoom.gz},${gateRoom.floor}` : null,
         gateUnlocked: false,
@@ -10496,7 +10612,9 @@
           securityGates.push(gateObj);
         }
 
-        if (room.type === 'entrance' || room.type === 'stairs' || Math.random() < 0.36) {
+        const _dl = currentDungeon.dangerLevel || 2;
+        const _roomLightProb = _dl === 1 ? 0.58 : (_dl === 3 ? 0.16 : 0.36);
+        if (room.type === 'entrance' || room.type === 'stairs' || Math.random() < _roomLightProb) {
           const lightColor = room.type === 'entrance' ? 0x4ade80 : room.type === 'stairs' ? 0xfbbf24 : (isFactory ? 0xfb923c : isCryo ? 0x7dd3fc : isMoon ? 0xbae6fd : 0xfde68a);
           const baseI = (room.type === 'entrance' || room.type === 'stairs') ? 1.5 : 0.95;
           const pt = new THREE.PointLight(lightColor, isBlackout ? 0 : baseI, 10);
@@ -11436,7 +11554,7 @@
         }
         const seed = Math.floor(Math.random() * 0x7fffffff);
         if (mpState.connected && mpState.role === 'host') {
-          mpBroadcast({ type: 'land', mapId: state.selectedMap, seed, cycle: state.cycle, day: state.day, money: state.money, quota: state.quota, quotaTarget: state.quotaTarget, shipLevel: state.shipLevel, vitalsActive: state.vitalsActive, dailyWeather: state.dailyWeather });
+          mpBroadcast({ type: 'land', mapId: state.selectedMap, dangerLevel: getActiveDangerLevel(), scrapLevel: getActiveScrapLevel(), seed, cycle: state.cycle, day: state.day, money: state.money, quota: state.quota, quotaTarget: state.quotaTarget, shipLevel: state.shipLevel, vitalsActive: state.vitalsActive, dailyWeather: state.dailyWeather });
         }
         playCutscene('land', () => {
           state.phase = 'ship_landed';
@@ -11454,8 +11572,10 @@
         if (state.inCutscene) return;
         const quotaAdd = (state.day > MAX_DAYS && state.quota >= state.quotaTarget) ? (50 + Math.floor(Math.random() * 101)) : 0;
         const nextWeather = (!mpState.connected || mpState.role === 'host') ? rollDailyWeather() : null;
+        const _nextCyc = (state.day > MAX_DAYS && state.quota >= state.quotaTarget) ? (state.cycle + 1) : state.cycle;
+        const nextOffers = (!mpState.connected || mpState.role === 'host') ? rollDailyMapOffers(_nextCyc) : null;
         if (mpState.connected) {
-          mpSend({ type: 'takeoff', quotaAdd, nextWeather });
+          mpSend({ type: 'takeoff', quotaAdd, nextWeather, nextOffers });
         }
         const daySnapshot = captureDayResultSnapshot(`第${state.cycle}期 / ${state.day}日目終了`);
         revivePlayerForNewDay();
@@ -11467,7 +11587,9 @@
           if (!state.radioOn) sfx.setRadioPlaying(false);
 
           if (state.selectedMap === 'home' && state.day <= MAX_DAYS) {
-            state.selectedMap = 'moon';
+            if (nextOffers) { state.mapOffers = nextOffers; state.selectedOfferIdx = 0; }
+            state.selectedMap = (state.mapOffers && state.mapOffers[0]) ? state.mapOffers[0].mapId : 'moon';
+            state.selectedDangerLevel = (state.mapOffers && state.mapOffers[0]) ? state.mapOffers[0].dangerLevel : 2;
             if (nextWeather) state.dailyWeather = nextWeather;
             state.phase = 'ship_orbit';
             revivePlayerForNewDay();
@@ -11480,7 +11602,13 @@
           if (state.day === MAX_DAYS) {
             // Day 3 finished -> enter Day 4 (My Home Settlement Day)
             state.day = MAX_DAYS + 1;
+            state.rerollUsedToday = false;
             state.selectedMap = 'home';
+        state.mapOffers = rollDailyMapOffers();
+        state.selectedOfferIdx = 0;
+        state.selectedDangerLevel = state.mapOffers[0].dangerLevel;
+      state.rerollUsedToday = false;
+        state.rerollUsedToday = false;
             if (nextWeather) state.dailyWeather = nextWeather;
             state.phase = 'ship_orbit';
             revivePlayerForNewDay();
@@ -11503,7 +11631,10 @@
               state.vacuumStaged = 0;
               state.quotaTarget += quotaAdd;
               state.quotaCelebratedCycle = false;
-              state.selectedMap = 'moon';
+              state.rerollUsedToday = false;
+              if (nextOffers) { state.mapOffers = nextOffers; state.selectedOfferIdx = 0; }
+              state.selectedMap = (state.mapOffers && state.mapOffers[0]) ? state.mapOffers[0].mapId : 'moon';
+              state.selectedDangerLevel = (state.mapOffers && state.mapOffers[0]) ? state.mapOffers[0].dangerLevel : 2;
               if (nextWeather) state.dailyWeather = nextWeather;
               state.phase = 'ship_orbit';
               revivePlayerForNewDay();
@@ -11520,6 +11651,13 @@
             return;
           }
           state.day++;
+          state.rerollUsedToday = false;
+          if (nextOffers) {
+            state.mapOffers = nextOffers;
+            state.selectedOfferIdx = 0;
+            state.selectedMap = nextOffers[0].mapId;
+            state.selectedDangerLevel = nextOffers[0].dangerLevel;
+          }
           if (nextWeather) state.dailyWeather = nextWeather;
           state.phase = 'ship_orbit';
           state.dayTimeMinutes = DAY_START_MINUTES;
@@ -11823,6 +11961,10 @@
         quotaTarget: state.quotaTarget,
         vacuumStaged: state.vacuumStaged || 0,
         selectedMap: state.selectedMap,
+        mapOffers: state.mapOffers,
+        selectedOfferIdx: state.selectedOfferIdx,
+        selectedDangerLevel: state.selectedDangerLevel,
+        rerollUsedToday: !!state.rerollUsedToday,
         hp: state.hp,
         inventory: state.inventory.map(i => ({ ...i })),
         shipDrops: droppedPhysicsItems
@@ -11856,13 +11998,17 @@
         state.quota = saved.quota ?? 0;
         state.quotaTarget = saved.quotaTarget ?? 120;
         state.vacuumStaged = saved.vacuumStaged || 0;
-        state.selectedMap = saved.selectedMap || 'moon';
+        state.mapOffers = Array.isArray(saved.mapOffers) && saved.mapOffers.length >= 2 ? saved.mapOffers : rollDailyMapOffers();
+        state.selectedOfferIdx = typeof saved.selectedOfferIdx === 'number' ? saved.selectedOfferIdx : 0;
+        state.selectedDangerLevel = typeof saved.selectedDangerLevel === 'number' ? saved.selectedDangerLevel : (state.mapOffers[0]?.dangerLevel || 2);
+        state.rerollUsedToday = !!saved.rerollUsedToday;
+        state.selectedMap = saved.selectedMap || state.mapOffers[0].mapId;
         state.hp = saved.hp ?? 100;
         state.inventory = Array.isArray(saved.inventory) ? saved.inventory : [];
         state.inventory.forEach(it => {
           if ((it.id === 'flashlight' || it.id === 'pro_torch' || it.id === 'walkie' || it.id === 'comm_set' || it.id === 'shock_rod' || it.id === 'stungun' || it.id === 'emp_gun' || it.id === 'scanner' || it.id === 'acoustic_detector' || it.id === 'recharge_flashbang' || it.id === 'nv_goggles' || it.id === 'ir_goggles') && typeof it.battery !== 'number') it.battery = 100;
         });
-        state.shipLevel = saved.shipLevel ? Math.max(1, Math.min(5, saved.shipLevel)) : (saved.upgrades?.radar ? 3 : (saved.upgrades?.medpod ? 2 : 1));
+        state.shipLevel = saved.shipLevel ? Math.max(1, Math.min(6, saved.shipLevel)) : (saved.upgrades?.radar ? 3 : (saved.upgrades?.medpod ? 2 : 1));
         state.vitalsActive = false;
         state.quotaCelebratedCycle = state.quota >= state.quotaTarget;
       } else {
@@ -12075,26 +12221,62 @@
       const upgMoneyEl = document.getElementById('ship-upgrade-money');
       if (upgMoneyEl) upgMoneyEl.textContent = state.money;
 
+      if (!Array.isArray(state.mapOffers) || state.mapOffers.length < 2) state.mapOffers = rollDailyMapOffers();
       const homePhase = isHomeSettlementDay();
       if (homePhase && state.selectedMap !== 'home') state.selectedMap = 'home';
-      if (!homePhase && state.selectedMap === 'home' && state.phase === 'ship_orbit') state.selectedMap = 'moon';
-      ['moon', 'subway', 'factory', 'cryo', 'home'].forEach(id => {
-        const locked = (id === 'home') ? !homePhase : homePhase;
-        const active = state.selectedMap === id && !locked;
-        const card = document.getElementById(`map-card-${id}`);
-        const badge = document.getElementById(`badge-${id}`);
+      if (!homePhase && state.selectedMap === 'home' && state.phase === 'ship_orbit') {
+        const idx0 = Math.min(1, Math.max(0, state.selectedOfferIdx || 0));
+        state.selectedOfferIdx = idx0;
+        state.selectedMap = state.mapOffers[idx0].mapId;
+        state.selectedDangerLevel = state.mapOffers[idx0].dangerLevel;
+      }
+      const stars = lv => '★'.repeat(lv) + '☆'.repeat(3 - lv);
+      const tierTxt = lv => lv === 1 ? '低' : (lv === 3 ? '高' : '中');
+      const scrapTxt = lv => lv === 1 ? '少' : (lv === 3 ? '多' : '中');
+      [0, 1].forEach(idx => {
+        const offer = state.mapOffers[idx];
+        const mInfo = MAPS[offer.mapId] || MAPS.moon;
+        const locked = homePhase;
+        const active = !locked && state.selectedOfferIdx === idx && state.selectedMap === offer.mapId;
+        const card = document.getElementById(`map-offer-${idx}`);
+        const titleEl2 = document.getElementById(`offer-title-${idx}`);
+        const descEl2 = document.getElementById(`offer-desc-${idx}`);
+        const metaEl2 = document.getElementById(`offer-meta-${idx}`);
+        const badge = document.getElementById(`offer-badge-${idx}`);
+        if (titleEl2) titleEl2.textContent = `${mInfo.icon} ${mInfo.name}`;
+        if (descEl2) descEl2.textContent = mInfo.desc;
+        const sLv = Math.max(1, Math.min(offer.dangerLevel, offer.scrapLevel || offer.dangerLevel));
+        if (metaEl2) {
+          const dColor = offer.dangerLevel === 3 ? 'text-rose-400' : (offer.dangerLevel === 1 ? 'text-emerald-300' : 'text-amber-300');
+          const flTxt = sLv === 1 ? '各階5個' : (sLv === 3 ? '各階8個' : '1F:6個 / 2F:7個');
+          metaEl2.innerHTML = `<div class="${dColor}">危険度: ${stars(offer.dangerLevel)} (${tierTxt(offer.dangerLevel)}) / 価値: ${tierTxt(offer.dangerLevel)}</div><div class="text-sky-300">スクラップ数: ${stars(sLv)} (${flTxt}・${scrapTxt(sLv)})</div>`;
+        }
         if (card) {
-          card.className = `${id === 'home' ? 'sm:col-span-2 ' : ''}p-3.5 rounded-lg border-2 transition ${locked ? 'border-slate-700/60 bg-black/60 opacity-45 cursor-not-allowed' : (active ? 'border-emerald-400 bg-emerald-950/40 cursor-pointer' : 'border-emerald-700/60 bg-black/40 hover:bg-emerald-900/30 cursor-pointer')}`;
+          card.className = `p-3.5 rounded-lg border-2 transition ${locked ? 'border-slate-700/60 bg-black/60 opacity-45 cursor-not-allowed' : (active ? 'border-emerald-400 bg-emerald-950/40 cursor-pointer' : 'border-emerald-700/60 bg-black/40 hover:bg-emerald-900/30 cursor-pointer')}`;
         }
         if (badge) {
           badge.classList.toggle('hidden', !active && !locked);
-          badge.textContent = locked ? (id === 'home' ? '3日目終了後に開放' : '決算中ロック') : '選択中';
+          badge.textContent = locked ? '決算中ロック' : '選択中';
           badge.className = locked ? 'text-[10px] px-2 py-0.5 rounded bg-slate-700 text-slate-300 font-bold' : 'text-[10px] px-2 py-0.5 rounded bg-emerald-500 text-black font-bold';
         }
       });
+      {
+        const locked = !homePhase;
+        const active = state.selectedMap === 'home' && !locked;
+        const card = document.getElementById('map-card-home');
+        const badge = document.getElementById('badge-home');
+        if (card) {
+          card.className = `sm:col-span-2 p-3.5 rounded-lg border-2 transition ${locked ? 'border-slate-700/60 bg-black/60 opacity-45 cursor-not-allowed' : (active ? 'border-emerald-400 bg-emerald-950/40 cursor-pointer' : 'border-emerald-700/60 bg-black/40 hover:bg-emerald-900/30 cursor-pointer')}`;
+        }
+        if (badge) {
+          badge.classList.toggle('hidden', !active && !locked);
+          badge.textContent = locked ? '3日目終了後に開放' : '選択中';
+          badge.className = locked ? 'text-[10px] px-2 py-0.5 rounded bg-slate-700 text-slate-300 font-bold' : 'text-[10px] px-2 py-0.5 rounded bg-emerald-500 text-black font-bold';
+        }
+      }
       const curLv = state.shipLevel || 1;
       const titleEl = document.getElementById('pc-ship-upgrade-title');
-      if (titleEl) titleEl.textContent = `アップグレード Lv${curLv}/5`;
+      if (titleEl) titleEl.textContent = `アップグレード Lv${curLv}/6`;
       const descEl = document.getElementById('ship-upgrade-desc');
       if (descEl) {
         const nt = SHIP_UPGRADE_TIERS.find(t => t.level === curLv + 1);
@@ -12104,7 +12286,7 @@
       if (btnUpg) {
         const nextTier = SHIP_UPGRADE_TIERS.find(t => t.level === curLv + 1);
         if (!nextTier) {
-          btnUpg.textContent = 'MAX (Lv5/5)';
+          btnUpg.textContent = 'MAX (Lv6/6)';
           btnUpg.disabled = true;
           btnUpg.className = 'shrink-0 px-3.5 py-2 rounded bg-slate-700 text-slate-400 font-bold text-xs mono cursor-not-allowed';
         } else {
@@ -12116,16 +12298,112 @@
     }
 
     const SHIP_UPGRADE_TIERS = [
-      { level: 2, icon: '🩺', name: '回復ポッド', price: 220, desc: '船内に設置（15￥でHP全回復）' },
-      { level: 3, icon: '📡', name: '戦術モニター', price: 320, desc: '建物マップ・スクラップ・敵反応を表示' },
-      { level: 4, icon: '🌀', name: 'テレポーター', price: 450, desc: '建物内のランダムな部屋へテレポート' },
-      { level: 5, icon: '💓', name: 'バイタル', price: 600, desc: 'その日に100￥支払うと生存者をリアルタイム表示' }
+      { level: 2, icon: '🎲', name: 'マップ再抽選レバー', price: 150, desc: '船内に増設（1日1回だけ目的地2択を再抽選）' },
+      { level: 3, icon: '🩺', name: '回復ポッド', price: 220, desc: '船内に設置（15￥でHP全回復）' },
+      { level: 4, icon: '📡', name: '戦術モニター', price: 320, desc: '建物マップ・スクラップ・敵反応を表示' },
+      { level: 5, icon: '🌀', name: 'テレポーター', price: 450, desc: '建物内のランダムな部屋へテレポート' },
+      { level: 6, icon: '💓', name: 'バイタル', price: 600, desc: 'その日に100￥支払うと生存者をリアルタイム表示' }
     ];
+
+    function startWindshieldWormholeAnim() {
+      if (wormholeWarpGroup) {
+        worldGroup.remove(wormholeWarpGroup);
+        wormholeWarpGroup.traverse(o => {
+          if (o.geometry) o.geometry.dispose();
+          if (o.material) o.material.dispose();
+        });
+        wormholeWarpGroup = null;
+      }
+      wormholeWarpGroup = new THREE.Group();
+      const rings = [];
+      const streaks = [];
+      const ringColors = [0x38bdf8, 0xa855f7, 0x22d3ee, 0xc084fc];
+      for (let i = 0; i < 14; i++) {
+        const col = ringColors[i % ringColors.length];
+        const rMesh = new THREE.Mesh(
+          new THREE.TorusGeometry(4.4 + (i % 3) * 0.45, 0.14, 8, 28),
+          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.85, fog: false })
+        );
+        const zPos = -11 - i * 2.2;
+        rMesh.position.set(0, 1.6, zPos);
+        rMesh.userData.baseZ = zPos;
+        wormholeWarpGroup.add(rMesh);
+        rings.push(rMesh);
+      }
+      for (let s = 0; s < 36; s++) {
+        const ang = (s / 36) * Math.PI * 2 + Math.random() * 0.2;
+        const rad = 2.0 + Math.random() * 3.4;
+        const st = new THREE.Mesh(
+          new THREE.BoxGeometry(0.08, 0.08, 2.8 + Math.random() * 2.5),
+          new THREE.MeshBasicMaterial({ color: s % 2 === 0 ? 0xe0f2fe : 0xd8b4fe, transparent: true, opacity: 0.9, fog: false })
+        );
+        st.position.set(Math.cos(ang) * rad, 1.6 + Math.sin(ang) * rad * 0.75, -12 - Math.random() * 26);
+        wormholeWarpGroup.add(st);
+        streaks.push(st);
+      }
+      wormholeWarpGroup.userData.rings = rings;
+      wormholeWarpGroup.userData.streaks = streaks;
+      if (shipWindshieldBgGroup) shipWindshieldBgGroup.visible = false;
+      worldGroup.add(wormholeWarpGroup);
+      wormholeWarpAnim = 2.4;
+    }
+
+    function pullMapRerollLever() {
+      if (mpState.connected && mpState.role === 'guest') {
+        showToast('マップ再抽選はホストのみ操作できます', 'border-amber-400 text-amber-200');
+        return;
+      }
+      if (state.phase !== 'ship_orbit') {
+        showToast('着陸中はマップを再抽選できません（宇宙空間のみ）', 'border-amber-400 text-amber-200');
+        return;
+      }
+      if (isHomeSettlementDay()) {
+        showToast('🏠 3日目終了後はマイホームへのみ帰還できます', 'border-amber-400 text-amber-200');
+        return;
+      }
+      if (state.rerollUsedToday) {
+        showToast('🎲 マップ再抽選レバーは1日1回のみ使用できます', 'border-amber-400 text-amber-200');
+        return;
+      }
+      sfx.playSwitch();
+      state.rerollUsedToday = true;
+      rerollLeverAnim = 0.85;
+      if (rerollLeverLed && rerollLeverLed.material) rerollLeverLed.material.color.setHex(0x475569);
+      if (rerollLeverInteractable) rerollLeverInteractable.label = '[E] マップ再抽選レバー（本日使用済み）';
+
+      state.mapOffers = rollDailyMapOffers(state.cycle);
+      state.selectedOfferIdx = 0;
+      state.selectedMap = state.mapOffers[0].mapId;
+      state.selectedDangerLevel = state.mapOffers[0].dangerLevel;
+      state.rerollUsedToday = false;
+      state.selectedScrapLevel = state.mapOffers[0].scrapLevel;
+      rebuildShipWindshieldBackdrop(false);
+      startWindshieldWormholeAnim();
+      updateShipMonitorDisplays();
+      if (state.pcOpen) renderPC();
+      updateHUD();
+      saveCurrentSlot(true);
+      if (mpState.connected && mpState.role === 'host') {
+        mpBroadcast({
+          type: 'map_select',
+          mapId: state.selectedMap,
+          offerIdx: 0,
+          dangerLevel: state.selectedDangerLevel,
+          scrapLevel: state.selectedScrapLevel,
+          mapOffers: state.mapOffers,
+          rerollUsedToday: true,
+          wormholeAnim: true
+        });
+      }
+      const m0 = (MAPS[state.mapOffers[0].mapId] || MAPS.moon).name;
+      const m1 = (MAPS[state.mapOffers[1].mapId] || MAPS.moon).name;
+      showToast(`🌀 ワームホール跳躍！新ルート: 「${m0} ★${state.mapOffers[0].dangerLevel}/数★${state.mapOffers[0].scrapLevel}」・「${m1} ★${state.mapOffers[1].dangerLevel}/数★${state.mapOffers[1].scrapLevel}」`, 'border-cyan-400 text-cyan-200');
+    }
 
     function upgradeShip() {
       const curLv = state.shipLevel || 1;
       const nextTier = SHIP_UPGRADE_TIERS.find(t => t.level === curLv + 1);
-      if (!nextTier) { showToast('宇宙船はすでに最大レベル（Lv.5）です', 'border-sky-400 text-sky-200'); return; }
+      if (!nextTier) { showToast('宇宙船はすでに最大レベル（Lv.6）です', 'border-sky-400 text-sky-200'); return; }
       if (state.money < nextTier.price) { showToast(`所持金が足りません（必要: ${nextTier.price}￥）`, 'border-rose-500 text-rose-300'); return; }
       state.money -= nextTier.price;
       state.shipLevel = nextTier.level;
@@ -12578,15 +12856,13 @@
       scraps.forEach(s => { earned += s.price; });
       state.inventory = state.inventory.filter(it => it.kind !== 'scrap');
       if (state.selectedSlot >= state.inventory.length) state.selectedSlot = Math.max(0, state.inventory.length - 1);
-      const prevSurplus = Math.max(0, state.quota - state.quotaTarget);
       state.quota += earned;
-      const nextSurplus = Math.max(0, state.quota - state.quotaTarget);
-      state.money += (nextSurplus - prevSurplus);
+      state.money += earned;
       if (mpState.connected) mpSend({ type: 'economy_update', money: state.money, quota: state.quota, quotaTarget: state.quotaTarget, shipLevel: state.shipLevel, vitalsActive: state.vitalsActive });
       sfx.playCash();
       if (state.quota >= state.quotaTarget && !state.quotaCelebratedCycle) {
         state.quotaCelebratedCycle = true;
-        showQuotaClearedEffect('ノルマ達成！', `目標 ${state.quotaTarget}￥ を達成しました！余剰分は所持金に加算されます`);
+        showQuotaClearedEffect('ノルマ達成！', `目標 ${state.quotaTarget}￥ を達成しました！提出額がそのまま収入になります`);
       }
       renderPC();
       updateHUD();
@@ -13332,7 +13608,7 @@
     }
 
     let quotaOverlayTimer = null;
-    function showQuotaClearedEffect(titleText = 'ノルマ達成！', subText = '目標金額を達成しました！余剰分は所持金に加算されます') {
+    function showQuotaClearedEffect(titleText = 'ノルマ達成！', subText = '目標金額を達成しました！提出した金額がそのまま収入になります') {
       const ov = document.getElementById('quota-cleared-overlay');
       const tEl = document.getElementById('quota-cleared-title');
       const sEl = document.getElementById('quota-cleared-sub');
@@ -13508,11 +13784,24 @@
       } else {
         const fromInitialHome = (state.selectedMap === 'home' && state.day <= MAX_DAYS);
         const nextDay = fromInitialHome ? state.day : Math.min(MAX_DAYS + 1, state.day + 1);
-        if (fromInitialHome) state.selectedMap = 'moon';
-        else if (nextDay > MAX_DAYS) state.selectedMap = 'home';
+        state.mapOffers = rollDailyMapOffers();
+        state.selectedOfferIdx = 0;
+        if (fromInitialHome) {
+          state.selectedMap = state.mapOffers[0].mapId;
+          state.selectedDangerLevel = state.mapOffers[0].dangerLevel;
+      state.rerollUsedToday = false;
+        state.rerollUsedToday = false;
+        } else if (nextDay > MAX_DAYS) {
+          state.selectedMap = 'home';
+        } else {
+          state.selectedMap = state.mapOffers[0].mapId;
+          state.selectedDangerLevel = state.mapOffers[0].dangerLevel;
+      state.rerollUsedToday = false;
+        state.rerollUsedToday = false;
+        }
         const nextWeather = rollDailyWeather();
         if (mpState.connected && mpState.role === 'host') {
-          mpBroadcast({ type: 'day_advance', cycle: state.cycle, day: nextDay, selectedMap: state.selectedMap, money: state.money, quota: state.quota, quotaTarget: state.quotaTarget, dailyWeather: nextWeather });
+          mpBroadcast({ type: 'day_advance', cycle: state.cycle, day: nextDay, selectedMap: state.selectedMap, mapOffers: state.mapOffers, selectedOfferIdx: state.selectedOfferIdx, selectedDangerLevel: state.selectedDangerLevel, money: state.money, quota: state.quota, quotaTarget: state.quotaTarget, dailyWeather: nextWeather });
         }
         playCutscene('takeoff', () => {
           placedRadios = []; placedTVs = []; deployedRobots = [];
@@ -15321,6 +15610,39 @@
         const groundY = getGroundHeightFn(playerRig.position.x, playerRig.position.z, playerRig.position.y);
         const holdingAntigrav = hasAntigravDevice();
         const inShipPhase = (state.phase === 'ship_orbit' || state.phase === 'ship_landed');
+        if (rerollLeverAnim > 0) {
+          rerollLeverAnim = Math.max(0, rerollLeverAnim - dt);
+          if (rerollLeverPivot) {
+            const tPull = 1 - (rerollLeverAnim / 0.85);
+            rerollLeverPivot.rotation.z = 0.18 - Math.min(1, tPull * 1.45) * 0.96;
+          }
+        }
+        if (wormholeWarpAnim > 0 && wormholeWarpGroup) {
+          wormholeWarpAnim = Math.max(0, wormholeWarpAnim - dt);
+          const fade = Math.min(1, wormholeWarpAnim / 0.45);
+          const rings = wormholeWarpGroup.userData.rings || [];
+          const streaks = wormholeWarpGroup.userData.streaks || [];
+          rings.forEach((r, idx) => {
+            r.position.z += dt * 30;
+            if (r.position.z > -9.5) r.position.z -= 30.8;
+            r.rotation.z += dt * (idx % 2 === 0 ? 2.4 : -2.0);
+            if (r.material) r.material.opacity = 0.82 * fade;
+          });
+          streaks.forEach(st => {
+            st.position.z += dt * 48;
+            if (st.position.z > -9.5) st.position.z -= 32;
+            if (st.material) st.material.opacity = 0.9 * fade;
+          });
+          if (wormholeWarpAnim <= 0) {
+            worldGroup.remove(wormholeWarpGroup);
+            wormholeWarpGroup.traverse(o => {
+              if (o.geometry) o.geometry.dispose();
+              if (o.material) o.material.dispose();
+            });
+            wormholeWarpGroup = null;
+            if (shipWindshieldBgGroup && state.phase === 'ship_orbit') shipWindshieldBgGroup.visible = true;
+          }
+        }
         if (inShipPhase) {
           playerRig.position.x = Math.max(-4.0, Math.min(4.0, playerRig.position.x));
           playerRig.position.z = Math.max(-7.15, Math.min(4.65, playerRig.position.z));
@@ -16520,8 +16842,8 @@
     document.getElementById('btn-close-upgrade-bench')?.addEventListener('click', closePC);
     document.getElementById('btn-close-ship-upgrade')?.addEventListener('click', closePC);
 
-    ['moon', 'subway', 'factory', 'cryo', 'home'].forEach(id => {
-      document.getElementById(`map-card-${id}`).addEventListener('click', () => {
+    [0, 1].forEach(idx => {
+      document.getElementById(`map-offer-${idx}`)?.addEventListener('click', () => {
         if (mpState.connected && mpState.role === 'guest') {
           showToast('目的地はホストのみ変更できます', 'border-amber-400 text-amber-200');
           return;
@@ -16530,19 +16852,39 @@
           showToast('着陸中は目的地を変更できません', 'border-amber-400 text-amber-200');
           return;
         }
-        if (id === 'home' && !isHomeSettlementDay()) {
-          showToast('🔒 マイホームは3日目が終了したときのみ選択できます', 'border-amber-400 text-amber-200');
-          return;
-        }
-        if (id !== 'home' && isHomeSettlementDay()) {
+        if (isHomeSettlementDay()) {
           showToast('🏠 3日目終了後はマイホームへのみ帰還できます', 'border-amber-400 text-amber-200');
           return;
         }
-        state.selectedMap = id;
+        const offer = (state.mapOffers && state.mapOffers[idx]) || { mapId: 'moon', dangerLevel: 2 };
+        state.selectedOfferIdx = idx;
+        state.selectedMap = offer.mapId;
+        state.selectedDangerLevel = offer.dangerLevel;
+        state.selectedScrapLevel = offer.scrapLevel || offer.dangerLevel;
         if (state.phase === 'ship_orbit') rebuildShipWindshieldBackdrop(false);
-        if (mpState.connected && mpState.role === 'host') mpBroadcast({ type: 'map_select', mapId: id });
+        if (mpState.connected && mpState.role === 'host') {
+          mpBroadcast({ type: 'map_select', mapId: offer.mapId, offerIdx: idx, dangerLevel: offer.dangerLevel, scrapLevel: state.selectedScrapLevel, mapOffers: state.mapOffers });
+        }
         sfx.playClick(); renderPC(); updateHUD();
       });
+    });
+    document.getElementById('map-card-home')?.addEventListener('click', () => {
+      if (mpState.connected && mpState.role === 'guest') {
+        showToast('目的地はホストのみ変更できます', 'border-amber-400 text-amber-200');
+        return;
+      }
+      if (state.phase !== 'ship_orbit') {
+        showToast('着陸中は目的地を変更できません', 'border-amber-400 text-amber-200');
+        return;
+      }
+      if (!isHomeSettlementDay()) {
+        showToast('🔒 マイホームは3日目が終了したときのみ選択できます', 'border-amber-400 text-amber-200');
+        return;
+      }
+      state.selectedMap = 'home';
+      if (state.phase === 'ship_orbit') rebuildShipWindshieldBackdrop(false);
+      if (mpState.connected && mpState.role === 'host') mpBroadcast({ type: 'map_select', mapId: 'home', offerIdx: state.selectedOfferIdx, dangerLevel: 1, mapOffers: state.mapOffers });
+      sfx.playClick(); renderPC(); updateHUD();
     });
 
     document.getElementById('btn-buy-flashlight').addEventListener('click', () => buyItem('flashlight', 'フラッシュライト', 20, '🔦', false));
@@ -16566,6 +16908,10 @@
       state.quota = 0;
       state.quotaTarget = 120;
       state.selectedMap = 'home';
+      state.mapOffers = rollDailyMapOffers();
+      state.selectedOfferIdx = 0;
+      state.selectedDangerLevel = state.mapOffers[0].dangerLevel;
+      state.rerollUsedToday = false;
       state.dailyWeather = rollDailyWeather();
       state.phase = 'outdoor';
       state.hp = 100;
@@ -17021,7 +17367,9 @@
           state.lastDangerStage = 0;
           placedRadios = []; placedTVs = []; deployedRobots = [];
           try {
-            currentDungeon = generateDungeonData(targetMapId, msg.seed);
+            if (typeof msg.dangerLevel === 'number') state.selectedDangerLevel = msg.dangerLevel;
+            if (typeof msg.scrapLevel === 'number') state.selectedScrapLevel = msg.scrapLevel;
+            currentDungeon = generateDungeonData(targetMapId, msg.seed, state.selectedDangerLevel || 2, state.selectedScrapLevel || state.selectedDangerLevel || 2);
           } catch (dErr) {
             console.error('Guest dungeon generation error:', dErr);
             currentDungeon = generateDungeonData(targetMapId, Date.now());
@@ -17033,7 +17381,8 @@
       } else if (msg.type === 'takeoff') {
         const quotaAdd = (typeof msg.quotaAdd === 'number' && msg.quotaAdd > 0) ? msg.quotaAdd : (50 + Math.floor(Math.random() * 101));
         const nextWeather = (mpState.role === 'host') ? (msg.nextWeather || rollDailyWeather()) : (msg.nextWeather || null);
-        if (mpState.role === 'host') mpBroadcast({ type: 'takeoff', quotaAdd, nextWeather }, senderId);
+        const nextOffers = (mpState.role === 'host') ? (msg.nextOffers || rollDailyMapOffers()) : (msg.nextOffers || null);
+        if (mpState.role === 'host') mpBroadcast({ type: 'takeoff', quotaAdd, nextWeather, nextOffers }, senderId);
         if (state.phase === 'ship_orbit' || state.inCutscene) return;
         const wasLeftBehind = (state.phase !== 'ship_landed') && !state.isDead;
         if (wasLeftBehind) {
@@ -17058,7 +17407,9 @@
           droppedPhysicsItems = droppedPhysicsItems.filter(d => d.phase === 'ship_landed' || d.phase === 'ship_orbit');
           droppedPhysicsItems.forEach(d => { d.phase = 'ship_orbit'; d.sleeping = false; });
           if (state.selectedMap === 'home' && state.day <= MAX_DAYS) {
-            state.selectedMap = 'moon';
+            if (nextOffers) { state.mapOffers = nextOffers; state.selectedOfferIdx = 0; }
+            state.selectedMap = (state.mapOffers && state.mapOffers[0]) ? state.mapOffers[0].mapId : 'moon';
+            state.selectedDangerLevel = (state.mapOffers && state.mapOffers[0]) ? state.mapOffers[0].dangerLevel : 2;
             if (nextWeather) state.dailyWeather = nextWeather;
             state.phase = 'ship_orbit'; revivePlayerForNewDay(); currentDungeon = null;
             buildShipInterior(false); updateHUD();
@@ -17066,6 +17417,7 @@
           }
           if (state.day === MAX_DAYS) {
             state.day = MAX_DAYS + 1;
+            state.rerollUsedToday = false;
             state.selectedMap = 'home';
             if (nextWeather) state.dailyWeather = nextWeather;
             state.phase = 'ship_orbit'; revivePlayerForNewDay(); currentDungeon = null;
@@ -17077,7 +17429,9 @@
             if (state.quota >= state.quotaTarget) {
               const clearedCycle = state.cycle;
               state.cycle++; state.day = 1; state.quota = 0; state.vacuumStaged = 0; state.quotaTarget += quotaAdd;
-              state.selectedMap = 'moon';
+              if (nextOffers) { state.mapOffers = nextOffers; state.selectedOfferIdx = 0; }
+              state.selectedMap = (state.mapOffers && state.mapOffers[0]) ? state.mapOffers[0].mapId : 'moon';
+              state.selectedDangerLevel = (state.mapOffers && state.mapOffers[0]) ? state.mapOffers[0].dangerLevel : 2;
               if (nextWeather) state.dailyWeather = nextWeather;
               state.quotaCelebratedCycle = false;
               state.phase = 'ship_orbit'; revivePlayerForNewDay(); currentDungeon = null;
@@ -17090,7 +17444,7 @@
             }
             return;
           }
-          state.day++; if (nextWeather) state.dailyWeather = nextWeather; state.phase = 'ship_orbit'; revivePlayerForNewDay(); currentDungeon = null;
+          state.day++; state.rerollUsedToday = false; if (nextOffers) { state.mapOffers = nextOffers; state.selectedOfferIdx = 0; state.selectedMap = nextOffers[0].mapId; state.selectedDangerLevel = nextOffers[0].dangerLevel; } if (nextWeather) state.dailyWeather = nextWeather; state.phase = 'ship_orbit'; revivePlayerForNewDay(); currentDungeon = null;
           buildShipInterior(false); updateHUD();
           showDayResultModal(daySnapshot);
         });
@@ -17119,13 +17473,18 @@
         }
         if (state.quota >= state.quotaTarget && !state.quotaCelebratedCycle) {
           state.quotaCelebratedCycle = true;
-          showQuotaClearedEffect('ノルマ達成！', `目標 ${state.quotaTarget}￥ を達成しました！余剰分は所持金に加算されます`);
+          showQuotaClearedEffect('ノルマ達成！', `目標 ${state.quotaTarget}￥ を達成しました！提出額がそのまま収入になります`);
         } else if (state.quota < state.quotaTarget) {
           state.quotaCelebratedCycle = false;
         }
         if (state.pcOpen) renderPC();
         updateHUD();
       } else if (msg.type === 'map_select' && mpState.role === 'guest') {
+        if (Array.isArray(msg.mapOffers)) state.mapOffers = msg.mapOffers;
+        if (typeof msg.offerIdx === 'number') state.selectedOfferIdx = msg.offerIdx;
+        if (typeof msg.dangerLevel === 'number') state.selectedDangerLevel = msg.dangerLevel;
+        if (typeof msg.rerollUsedToday === 'boolean') state.rerollUsedToday = msg.rerollUsedToday;
+        if (msg.wormholeAnim && state.phase === 'ship_orbit') { rerollLeverAnim = 0.85; startWindshieldWormholeAnim(); }
         state.selectedMap = msg.mapId;
         if (state.phase === 'ship_orbit') rebuildShipWindshieldBackdrop(false);
         if (state.pcOpen) renderPC();
@@ -17133,6 +17492,9 @@
       } else if (msg.type === 'day_advance' && mpState.role === 'guest') {
         revivePlayerForNewDay();
         state.cycle = msg.cycle; state.money = msg.money; state.quota = msg.quota; state.quotaTarget = msg.quotaTarget;
+        if (Array.isArray(msg.mapOffers)) state.mapOffers = msg.mapOffers;
+        if (typeof msg.selectedOfferIdx === 'number') state.selectedOfferIdx = msg.selectedOfferIdx;
+        if (typeof msg.selectedDangerLevel === 'number') state.selectedDangerLevel = msg.selectedDangerLevel;
         if (msg.selectedMap) state.selectedMap = msg.selectedMap;
         else if (msg.day > MAX_DAYS) state.selectedMap = 'home';
         else if (state.selectedMap === 'home') state.selectedMap = 'moon';
